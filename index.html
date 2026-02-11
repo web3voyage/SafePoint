@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafePoint | Find Nearby Help Fast</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/safepoint-round-logo.svg" alt="SafePoint logo" class="brand-logo" />
+        <div>
+          <p class="brand-name">SafePoint</p>
+          <p class="brand-tagline">Find nearby care in seconds</p>
+        </div>
+      </div>
+
+      <button id="find-me" class="btn btn-primary">Use my location</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel hero-card">
+        <h1>Navigate a new city with confidence.</h1>
+        <p>
+          SafePoint helps you instantly locate hospitals, pharmacies, and urgent services near you.
+          Select a category, then tap a place card to get quick details.
+        </p>
+
+        <div class="category-grid" id="category-grid">
+          <button class="category active" data-type="hospital">Hospital</button>
+          <button class="category" data-type="pharmacy">Pharmacy</button>
+          <button class="category" data-type="clinic">Clinic</button>
+          <button class="category" data-type="doctors">Doctor</button>
+        </div>
+
+        <form id="manual-search" class="search-row">
+          <input
+            type="text"
+            id="city-input"
+            placeholder="Or search by city/state (e.g., Austin, TX)"
+            required
+          />
+          <button class="btn" type="submit">Search area</button>
+        </form>
+
+        <p class="status" id="status">Use your location or search for a city to begin.</p>
+      </section>
+
+      <section class="panel map-panel">
+        <div id="map" aria-label="Map of nearby locations"></div>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-header">
+          <h2>Nearby places</h2>
+          <span id="result-count">0 results</span>
+        </div>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <div id="floating-popup" class="floating-popup hidden" role="dialog" aria-live="polite">
+      <button id="close-popup" class="close-popup" aria-label="Close popup">×</button>
+      <h3 id="popup-title"></h3>
+      <p id="popup-type"></p>
+      <p id="popup-address"></p>
+      <a id="popup-link" href="#" target="_blank" rel="noopener noreferrer">Open in maps</a>
+    </div>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
